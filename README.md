@@ -637,17 +637,17 @@ and 11 of 12 descriptive claims hold
 
 ## R Environment
 
-| Package    | Version |
-|:-----------|:--------|
-| tidyverse  | 2.0.0   |
-| estimatr   | 2.0.1   |
-| ggh4x      | 0.3.1   |
-| gridExtra  | 2.3.1   |
-| rsample    | 1.3.2   |
-| knitr      | 1.52    |
-| kableExtra | 1.4.1   |
-| here       | 1.0.2   |
+| Package    | Version    |
+|:-----------|:-----------|
+| tidyverse  | 2.0.0      |
+| estimatr   | 2.0.1.9000 |
+| ggh4x      | 0.3.1      |
+| gridExtra  | 2.3        |
+| rsample    | 1.3.2      |
+| knitr      | 1.52       |
+| kableExtra | 1.4.1      |
+| here       | 1.0.2      |
 
 Key package versions
 
-R version: R version 4.6.2 (2026-10-29)
+R version: R version 4.6.1 (2026-06-24)

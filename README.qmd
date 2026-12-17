@@ -13,6 +13,13 @@ format:
     toc: true
     number-sections: true
     keep-tex: false
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
 ---
 
 **Archived at Zenodo:** [doi:10.5281/zenodo.24168389](https://doi.org/10.5281/zenodo.24168389). This DOI always resolves to the latest release of the maintained version.
@@ -178,7 +185,8 @@ verdict_df <- tibble::tribble(
 )
 
 kable(verdict_df, booktabs = TRUE, caption = "Reproduction verdict by component") |>
-  styled(wide_col = 2, width = "8cm")
+  styled(wide_col = 2, width = "7.5cm") |>
+  (\(k) if (latex_out) column_spec(k, 1, width = "6cm") else k)()
 ```
 
 The exceptions are small and none of them is a failure of the analysis.
@@ -391,7 +399,7 @@ knitr::include_graphics(fig_path("figure_e2_study2b_simultaneous"))
 ## Rewrite Verification
 
 ```{r rewrite-verify}
-kable(gt |>
+verify_tab <- kable(gt |>
         transmute(Location = location, Claim = claim,
                   Published = value_paper, Rewrite = signif(value_rewrite, 5),
                   Match = as.integer(match_rewrite), Holds = holds, Locus = defect_locus),
@@ -399,7 +407,13 @@ kable(gt |>
       caption = paste0("Rewrite verification: ", n_match, " of ", n_verifiable,
                        " value claims match the published values, and ", n_holds,
                        " of ", n_holds_total, " descriptive claims hold")) |>
-  styled(wide_col = 2, width = "6cm")
+  styled(wide_col = 2, width = "4.2cm")
+# A five-page table is a longtable, which scale_down cannot shrink: it fits the page only
+# through a smaller font and a wrapped Location column.
+if (latex_out) verify_tab <- verify_tab |>
+  kable_styling(font_size = 8, latex_options = "repeat_header") |>
+  column_spec(1, width = "2.4cm")
+verify_tab
 ```
 
 ---
