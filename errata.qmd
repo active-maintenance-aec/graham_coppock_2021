@@ -452,7 +452,15 @@ entries <- tribble(
   "British Medical Journal [[363: k5094]].",
   "Crossref, doi 10.1136/bmj.k5094: the article is BMJ 363: k5094. The BMJ paginates by article number, so without it the reference has no locator.",
   "",
-  NA_character_
+  NA_character_,
+
+  16, "wording", "reading", "brief",
+  "A doubled word in the research design",
+  "p. 40",
+  "Our evaluation focuses on treatments for which it is credible to assume that [[that]] respondents were not pretreated by the information.",
+  "Our evaluation focuses on treatments for which it is credible to assume that respondents were not pretreated by the information.",
+  "",
+  "", NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values), as.character))
 
@@ -530,7 +538,7 @@ bold <- function(x) {
 }
 ```
 
-This note lists `r spelled(nrow(entries))` corrections to "Asking About Attitude Change," published in *Public Opinion Quarterly* 85(1), doi [10.1093/poq/nfab009](https://doi.org/10.1093/poq/nfab009): two misstated numbers, two corrections to a single sentence that describes the estimates incorrectly, one appendix table whose column headings are in the wrong order, and nine errors in the reference list. **None of them changes a conclusion of the paper.** The evidence behind the paper's argument, that the change format gets the sign of an effect wrong far more often than the counterfactual format does, is unaffected.
+This note lists `r spelled(nrow(entries))` corrections to "Asking About Attitude Change," published in *Public Opinion Quarterly* 85(1), doi [10.1093/poq/nfab009](https://doi.org/10.1093/poq/nfab009): two misstated numbers, two corrections to a single sentence that describes the estimates incorrectly, one appendix table whose column headings are in the wrong order, `r spelled(sum(entries$class == "bibliographic"))` errors in the reference list, and one doubled word. **None of them changes a conclusion of the paper.** The evidence behind the paper's argument, that the change format gets the sign of an effect wrong far more often than the counterfactual format does, is unaffected.
 
 Every number in a corrected sentence below, outside the reference list, is computed from the deposited replication archive ([10.7910/DVN/GFF78K](https://doi.org/10.7910/DVN/GFF78K)) at the time this document is rendered, including the numbers that were not wrong. The code and output supporting each correction are at [github.com/active-maintenance-aec/graham_coppock_2021](https://github.com/active-maintenance-aec/graham_coppock_2021).
 

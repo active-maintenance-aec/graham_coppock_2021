@@ -263,7 +263,9 @@ collected in `graham_coppock_2021_errata.pdf` at the root of this
 repository, which quotes each published sentence and prints the
 corrected one with every number in it computed at render time. The note
 also corrects 10 errors in the reference list, found by checking every
-entry against Crossref and against the cited works themselves.
+entry against Crossref and against the cited works themselves. It also
+removes a doubled word in the research design section, which was found
+by reading and corrects no claim.
 
 ------------------------------------------------------------------------
 
